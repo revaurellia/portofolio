@@ -121,12 +121,23 @@
                             min-height: 0;
                           }
     #f-skills .folder-tab   { background: var(--black-tab);  color: var(--black-text); left: 400px; }
-    #f-skills .folder-body  { background: var(--black);      color: var(--black-text); }
+    #f-skills .folder-body  {
+                            background: var(--black); 
+                            color: var(--black-text);
+                            background-image: url('{{ asset("images/bg-skill.png") }}');
+                            background-size: cover;
+                            background-position: center;
+                          }
     #f-project .folder-tab { background: var(--cream-tab);  color: var(--cream-text); left: 550px; }
     #f-project .folder-body{ background: var(--cream);      color: var(--cream-text); }
-    #f-contact .folder-tab  { background: var(--olive-tab);  color: var(--olive-text); left: 700px; }
-    #f-contact .folder-body { background: var(--olive);      color: var(--olive-text); }
-
+    #f-contact .folder-tab  { background: var(--olive-tab); color: var(--olive-text); left: 700px; }
+    #f-contact .folder-body { 
+      background: var(--olive); 
+      color: #2a2710;
+      background-image: url('{{ asset("images/bg-contact1.jpg") }}');
+      background-size: cover;
+      background-position: center;
+    }
     /* Content */
     .section-eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.5; font-weight: 500; margin-bottom: 8px; }
     .section-title { font-family: var(--font-serif); font-size: clamp(2rem,5vw,3.6rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
@@ -428,18 +439,23 @@
     .filter-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:2rem; }
     .filter-btn { padding:5px 14px; border-radius:20px; border:1px solid rgba(58,56,48,.22); background:transparent; color:var(--cream-text); font-size:12px; font-family:var(--font-sans); cursor:pointer; }
     .filter-btn.active,.filter-btn:hover { background:rgba(58,56,48,.1); }
-    .project-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.2rem; }
-    .project-card { background:rgba(255,255,255,.5); border:1px solid rgba(58,56,48,.1); border-radius:12px; overflow:hidden; transition:transform .25s; }
+    .project-card { background:rgba(255,255,255,.5); border:1px solid rgba(58,56,48,.1); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; transition:transform .25s; }
     .project-card:hover { transform:translateY(-3px); }
-    .card-img-placeholder { width:100%; height:130px; background:rgba(58,56,48,.07); display:flex; align-items:center; justify-content:center; font-size:2rem; }
-    .card-body { padding:1rem; }
-    .card-cat { display:inline-block; font-size:10px; letter-spacing:.1em; text-transform:uppercase; background:rgba(58,56,48,.08); color:var(--cream-text); padding:3px 8px; border-radius:20px; margin-bottom:7px; font-weight:500; }
-    .card-title { font-family:var(--font-serif); font-size:1rem; color:var(--cream-text); margin-bottom:5px; line-height:1.3; }
-    .card-desc { font-size:13px; color:var(--cream-text); opacity:.6; line-height:1.6; margin-bottom:9px; }
-    .card-tools { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:9px; }
-    .tool-chip { font-size:10px; padding:2px 7px; border:1px solid rgba(58,56,48,.18); border-radius:20px; color:var(--cream-text); opacity:.65; }
-    .card-links { display:flex; gap:10px; }
-    .card-link { font-size:12px; color:var(--cream-text); opacity:.55; text-decoration:none; }
+    .card-img { width:100%; overflow:hidden; flex-shrink:0; }
+    .card-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .landscape-img { aspect-ratio:16/9; background:rgba(58,56,48,.08); }
+    .portrait-img { aspect-ratio:390/844; background:rgba(58,56,48,.08); }
+    .card-body { padding:.85rem; display:flex; flex-direction:column; flex:1; }
+    .card-cat { display:inline-block; font-size:10px; letter-spacing:.1em; text-transform:uppercase; background:rgba(58,56,48,.08); color:var(--cream-text); padding:3px 8px; border-radius:20px; margin-bottom:6px; font-weight:500; }
+    .card-title { font-family:var(--font-serif); font-size:.9rem; color:var(--cream-text); margin-bottom:4px; line-height:1.3; }
+    .card-desc { font-size:11px; color:var(--cream-text); opacity:.6; line-height:1.5; margin-bottom:8px; }
+    .card-tools { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px; }
+    .tool-chip { font-size:9px; padding:2px 6px; border:1px solid rgba(58,56,48,.15); border-radius:20px; color:var(--cream-text); opacity:.5; }
+    .card-footer { margin-top:auto; padding-top:8px; border-top:1px solid rgba(58,56,48,.07); }
+    .card-btn { display:inline-block; font-size:11px; font-weight:500; color:#F0EDE6; background:#7a5c48; text-decoration:none; padding:5px 13px; border-radius:20px; transition:opacity .2s; }
+    .card-btn:hover { opacity:.85; }
+    .landscape-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.2rem; }
+    .portrait-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
 
     .contact-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:3.5rem; margin-top:1.5rem; }
     .contact-info p { font-size:.9rem; opacity:.7; line-height:1.8; margin-bottom:1.5rem; }
@@ -451,15 +467,65 @@
     .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .form-group { display:flex; flex-direction:column; gap:5px; }
     .form-group label { font-size:10px; letter-spacing:.12em; text-transform:uppercase; opacity:.5; font-weight:500; }
-    .form-group input,.form-group textarea { background:rgba(74,71,48,.07); border:1px solid rgba(74,71,48,.18); border-radius:8px; padding:10px 14px; color:var(--olive-text); font-family:var(--font-sans); font-size:14px; outline:none; resize:vertical; }
+    .form-group input,.form-group textarea { background:rgba(74,71,48,.07); border:1px solid rgba(74,71,48,.18); border-radius:8px; padding:10px 14px; color:#2a2710 !important; font-family:var(--font-sans); font-size:14px; font-weight:700 !important; outline:none; resize:vertical; }
     .form-group input:focus,.form-group textarea:focus { border-color:rgba(74,71,48,.5); }
-    .form-group input::placeholder,.form-group textarea::placeholder { opacity:.4; }
-    .btn-send { align-self:flex-start; padding:10px 22px; background:var(--olive-text); color:var(--olive); border:none; border-radius:24px; font-family:var(--font-sans); font-size:13px; font-weight:500; cursor:pointer; }
+    .form-group input::placeholder,.form-group textarea::placeholder { opacity:.6; color:#2a2710; font-weight:700; }    .btn-send { align-self:flex-start; padding:10px 22px; background:var(--olive-text); color:var(--olive); border:none; border-radius:24px; font-family:var(--font-sans); font-size:13px; font-weight:500; cursor:pointer; }
 
     @media (max-width:640px) {
       .contact-grid { grid-template-columns:1fr; gap:2rem; }
       .form-row { grid-template-columns:1fr; }
     }
+
+    .marquee-wrapper { 
+                      overflow: hidden;
+                      padding: 12px 0;
+                      margin: 0 -6vw; 
+                      }
+    .marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+    }
+    .marquee-track.scroll-left  { animation: scrollLeft  30s linear infinite; }
+    .marquee-track.scroll-right { animation: scrollRight 30s linear infinite; }
+    @keyframes scrollLeft  { 0% { transform: translateX(0); }    100% { transform: translateX(-50%); } }
+    @keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 180px;
+      height: 180px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      padding: 10px;
+    }
+    .tool-icon-img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 6px;
+      mix-blend-mode: multiply;
+    }
+    .tool-icon-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.15);
+    }
+    .tool-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      line-height: 1.2;
+      font-family: var(--font-sans);
+    }
+
   </style>
 </head>
 <body>
@@ -635,11 +701,12 @@
 </script>
 <script>
   const orgItems = [
-    { role: "Ketua Pelaksana", event: "Scibi Class UPNVJT", desc: "Keterangan singkat kegiatan 1.", photos: ["sc1.png","sc2.png","sc3.png","sc4.png","sc5.png"] },
-    { role: "Pemateri", event: "Syntax Pemandu Fasilkom", desc: "Keterangan singkat kegiatan 2.", photos: ["pp1.png","pp2.png","pp3.png","pp4.png"] },
-    { role: "Staff Ahli Ilmiah", event: "Penalaran & Kreativitas UPNVJT", desc: "Keterangan singkat kegiatan 3.", photos: ["pnk-cover.png","pnk1.png","pnk5.png","pnk2.png","pnk3.png","pnk4.png"] },
-    { role: "Koordinator Acara", event: "Bina Desa Jilid III UPNVJT", desc: "Keterangan singkat kegiatan 4.", photos: ["bd-cover.png","bd1.png","bd2.png","bd3.png","bd4.png","bd5.png","bd6.png","bd7.png"] },
-    { role: "Jabatan 5", event: "Nama kegiatan 5", desc: "Keterangan singkat kegiatan 5.", photos: ["org5-1.png","org5-2.png","org5-3.png","org5-4.png","org5-5.png"] }
+    { role: "Ketua Pelaksana", event: "Scibi Class UPNVJT", desc: "Scibi Class merupakan Kelas Mentoring Essay, KTI, dan BMC yang berlangsung selama 2 kali pertemuan. Pertemuan pertama yaitu Webinar dan yang kedua adalah Mentoring Session. Pemateri dipilih berdasarkan keahhlian, ada dari Universitas Airlangga dan UPN Veteran Jawa Timur. Kegiatan ini berhasil mendatangkan 100 lebih peserta dari mahasiswa UPNVJT.", photos: ["sc1.png","sc2.png","sc3.png","sc4.png","sc5.png"] },
+    { role: "Pemateri", event: "Syntax Pemandu Fasilkom", desc: "Terpilih menjadi pemateri dalam kegiatan pengembangan mahasiswa baru yaitu LKMM-TD Fakultas Ilmu Komputer di UPNVJT. Pada kesempatan tersebut saya membawakan materi tentang Sponsorship dan Negosiasi. Dipercaya membawakan materi tersebut karena pengalaman dan keahlian yang saya miliki.", photos: ["pp1.png","pp2.png","pp3.png","pp4.png"] },
+    { role: "Staff Ahli Ilmiah", event: "Penalaran & Kreativitas UPNVJT", desc: "Pada periode pertama kepengurusan, saya diamanahi menjadi badan inti yaitu Staff Ahli Ilmiah di Bidang Penelitian dan Pengembangan. Banyak sekali kegiatan yang telah saya ikuti selama 1 periode. Serta, saya juga wajib menyelesaikan program kerja usulan bidang yaitu Scibi Class untuk menjadi Ketua Pelaksana.", photos: ["pnk-cover.png","pnk1.png","pnk5.png","pnk2.png","pnk3.png","pnk4.png"] },
+    { role: "Koordinator Acara", event: "Bina Desa Jilid III UPNVJT", desc: "Bina Desa Jilid III merupakan kegiatan sosial dari UKM P&K yang bertujuan untuk memberikan kontribusi positif kepada masyarakat desa. Kegiatan berlangsung selama 3 hari 2 malam di Kecamatan Jambon, Sidoarjo. Sebagai Koordinator Acara, saya berhasil menyelesaikan 5 kegiatan utama dan memenuhi KPI yang diharapkan yaitu kehadiran peserta tidak kurang dari 10 dan pemenuhan TTD partisipan pada banner. Kegiatan sukses tak kurang suatu apapun.", photos: ["bd-cover.png","bd1.png","bd2.png","bd3.png","bd4.png","bd5.png","bd6.png","bd7.png"] },
+    { role: "Koordinator Acara", event: "Ospek DIMENSI UPNVJT", desc: "DIMENSI atau Studi Mengenal Sistem Informasi merupakan kegiatan orientasi mahasiswa baru Sistem Informasi UPNVJT yang pertama. Ada 3 tahap yaitu DIMENSI, EDISI, dan PENSI. Pada tahap pertama ini, sebagai divisi acara kami berhasil memperkenalkan aturan-aturan serta segala kebijakan terkait lingkungan Sistem Informasi. Kegiatan berlangsung selama 3 hari.", photos: ["d1.png","d2.png","d3.png","d4.png"] },
+    { role: "Liaison Officer (LO)", event: "FKMBMIK FASILKOM UPNVJT", desc: "FKBMIK merupakan kegiatan tahunan Fakultas Ilmu Komputer. Kegiatan ini bertujuan untuk menyambung silaturrahmi Fakultas Ilmu Komputer antara 3 UPN di Indonesia yaitu UPNVJT, UPNVJ, dan UPNVY. Kali ini, tuan rumahnya yaitu UPNVJT dan saya diamanahi menjadi LO untuk mengarahkan tamu-tamu khususnya UPNVJ dan UPNVY. Mengenalkan lingkungan kampus serta daerah Surabaya khususnya monumen bersejarah dan tempat wisata.", photos: ["fkbmik1.png","fkbmik2.png","fkbmik3.png"] } 
   ];
 
   const ORG_SIDE_W = 150;
